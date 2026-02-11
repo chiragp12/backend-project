@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+
+  <!-- Bulma CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+     body {
+      background: linear-gradient(120deg, #00d1b2, #3273dc);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered is-vcentered" style="min-height: 100vh;">
+      <div class="column is-5">
+        
+        <div class="box">
+          <h1 class="title has-text-centered">Create Register</h1>
+
+          <form id="registerForm">
+
+            <!-- Name -->
+            <div class="field">
+              <label class="label">Name</label>
+              <div class="control">
+                <input class="input" type="text" name="name" required>
+              </div>
+            </div>
+
+            <!-- Age -->
+            <div class="field">
+              <label class="label">Age</label>
+              <div class="control">
+                <input class="input" type="number" name="age" required>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="field">
+              <label class="label">Email</label>
+              <div class="control has-icons-left">
+                <input class="input" type="email" name="email" required>
+                <span class="icon is-small is-left">
+                  <i class="fas fa-envelope"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- 🔐 Password -->
+            <div class="field">
+              <label class="label">Password</label>
+              <div class="control has-icons-left">
+                <input class="input" type="password" name="password" required minlength="6" placeholder="Enter password">
+                <span class="icon is-small is-left">
+                  <i class="fas fa-lock"></i>
+                </span>
+              </div>
+              <p class="help">Minimum 6 characters</p>
+            </div>
+
+            <button class="button is-primary is-fullwidth" type="submit">
+              Register
+            </button>
+
+          </form>
+
+          <p class="has-text-centered mt-4">
+            Already registered?
+            <a href="./login.html" class="has-text-link has-text-weight-semibold">
+              Login here
+            </a>
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="index.js"></script>
+</body>
+</html>

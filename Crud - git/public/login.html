@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bulma CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(120deg, #00d1b2, #3273dc);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered is-vcentered" style="min-height: 100vh;">
+      <div class="column is-4">
+
+        <div class="box">
+          <h1 class="title has-text-centered">Login</h1>
+
+          <form id="loginForm">
+
+            <!-- Email -->
+            <div class="field">
+              <label class="label">Email</label>
+              <div class="control has-icons-left">
+                <input class="input" type="email" id="email" placeholder="Enter email" required>
+                <span class="icon is-small is-left">
+                  <i class="fas fa-envelope"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+              <label class="label">Password</label>
+              <div class="control has-icons-left">
+                <input class="input" type="password" id="password" placeholder="Enter password" required>
+                <span class="icon is-small is-left">
+                  <i class="fas fa-lock"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Button -->
+            <div class="field">
+              <button class="button is-primary is-fullwidth">
+                Login
+              </button>
+            </div>
+
+            <p class="has-text-centered mt-4">
+  New user?
+  <a href="./register.html" class="has-text-link has-text-weight-semibold">
+    Create an account
+  </a>
+</p>
+
+            <p class="has-text-centered is-size-7">
+              © 2026 Your App
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!email || !password) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:8000/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      // store token (optional)
+      localStorage.setItem("token", data.token);
+
+      // redirect
+      window.location.href = data.redirect || "/dashboard.html";
+    } else {
+      alert(data.message || "Login failed");
+    }
+
+  } catch (error) {
+    alert("Server error. Please try again.");
+  }
+});
+</script>
+
+
+</body>
+</html>

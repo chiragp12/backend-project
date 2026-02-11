@@ -1,0 +1,62 @@
+/* Table layout */
+#usersTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  margin-top: 20px;
+}
+
+/* Table header */
+#usersTable thead th {
+  background-color: #2c3e50;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Table rows */
+#usersTable tbody td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Striped rows */
+#usersTable tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Hover effect */
+#usersTable tbody tr:hover {
+  background-color: #dcdcdc;
+}
+
+/* Buttons in Actions column */
+#usersTable tbody button {
+  padding: 6px 12px;
+  margin: 0 2px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+/* Edit button */
+#usersTable tbody button.edit {
+  background-color: #3498db;
+}
+
+#usersTable tbody button.edit:hover {
+  background-color: #2980b9;
+}
+
+/* Delete button */
+#usersTable tbody button.delete {
+  background-color: #e74c3c;
+}
+
+#usersTable tbody button.delete:hover {
+  background-color: #c0392b;
+}
